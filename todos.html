@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
   </head>
-  <body style="background-color: chocolate">
+  <body style="background-color: rgb(42, 31, 24)">
     <div class="div1">
       <h1>Todo App</h1>
       <input
@@ -14,9 +14,10 @@
         id="input"
         placeholder="Today's todo list"
         type="text"
+        onkeydown="if (event.key === 'Enter') addTodo();"
       />
       <button class="button1" onclick="addTodo()">Add</button>
-      <p>You have 3 pending tasks</p>
+      <p id="pending">You have 0 pending tasks</p>
 
       <div class="divv3" id="container"></div>
       <button class="button2" id="button2" onclick="clearall()">
@@ -27,22 +28,26 @@
       let todos = [];
       let input = document.getElementById("input");
       let container = document.getElementById("container");
+      let pending = document.getElementById("pending");
       let inputValue = input.value;
       let addTodo = () => {
         if (input.value === "") return;
+
         todos.push(input.value);
         input.value = "";
         console.log(todos);
         renderTodo();
       };
+
       let renderTodo = () => {
         container.textContent = "";
         for (let i = 0; i < todos.length; i++) {
           let newDiv = document.createElement("div");
-          newDiv.textContent = todos[i];
+          newDiv.textContent = i + 1 + ". " + todos[i];
           newDiv.classList.add("todo");
           container.appendChild(newDiv);
         }
+        pending.textContent = "You have " + todos.length + " pending tasks";
       };
       let clearall = () => {
         let buttonn = document.getElementById("button2");
